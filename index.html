@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>       <! 3 to 419>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>🎬 My Watchlist😏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">  <! Have tocheck this at the last>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* iOS button / input resets */
+  button, select, input, textarea {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  a { -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a22;
+    --card: #1f1f2a;
+    --card-hover: #252535;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.15);
+    --text: #f0eee8;
+    --muted: #8b8999;
+    --accent: #c9a84c;
+    --accent-dim: rgba(201,168,76,0.15);
+    --red: #e24b4a;
+    --amber: #ef9f27;
+    --green: #1d9e75;
+    --red-bg: rgba(226,75,74,0.12);
+    --amber-bg: rgba(239,159,39,0.12);
+    --green-bg: rgba(29,158,117,0.12);
+    --purple-bg: rgba(127,119,221,0.15);
+    --purple: #a89de0;
+    --teal-bg: rgba(93,202,165,0.12);
+    --teal: #5dcaa5;
+    --gold-bg: rgba(201,168,76,0.1);
+    --candy-red: #f022cd8e;   
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    padding-bottom: 4rem;
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust: 100%;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
+  }
+
+  /* ── topBar heading above main content -----── */
+  .topBar {
+    background: linear-gradient(135deg, #0f0f13 0%, #1a1519 50%, #0f0f13 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* The left side border have to checkk, 2.5to93.6remm */
+  .topBar::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .topBar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .topBar-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .topBar-icon {             /* ──This is not working fine should check thiss later── */
+    width: 50px; height: 50px;
+    background: var(--candy-red-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;    /* Inline flex */
+    font-size: 24px;
+  }
+  .topBar-title {
+    font-family: 'Playfair Display', serif; /* fantasy,Playfair Display,Roboto*/
+    font-size: 28px;
+    font-weight: 700;
+    font-style: oblique;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .topBar-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;  /* 10 is also fine*/
+  }
+  .topBar-add-btn {
+    padding: 11px 23px;
+    background: var(--candy-red);
+    color: #1a1000;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 7px;
+    transition: opacity .15s, transform .1s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 44px;
+  }
+  /* Hover and the button */
+  .topBar-add-btn:hover { opacity: .88; }
+  .topBar-add-btn:active { transform: scale(.97); }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin: 1.8rem 0;
+  }
+  .stat {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+  }
+
+  /* ── control o   wrapandflex ── */
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.4rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab {
+    padding: 9px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all .15s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 36px;
+  }
+  .tab:hover { border-color: var(--border-strong); color: var(--text); }
+  .tab.active { background: var(--candy-red); color: #1a1000; border-color: var(--candy-red); font-weight: 500; }
+
+  .sort-sel {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    margin-left: auto;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238b8999'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+  .sort-sel:focus { outline: none; border-color: var(--border-strong); }
+
+  /* ──movei cards ── */
+  .movies-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .movie-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 8px 1fr auto;
+    gap: 14px;
+    align-items: start;
+    transition: border-color .15s, background .15s;
+  }
+  .movie-card:hover { border-color: var(--border-strong); background: var(--card-hover); }
+
+  .priority-bar {
+    width: 3px;
+    height: 100%;
+    min-height: 40px;
+    border-radius: 4px;
+    align-self: stretch;
+  }
+  .pb-high { background: var(--red); }
+  .pb-medium { background: var(--amber); }
+  .pb-low { background: var(--green); }
+
+  .movie-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 7px;
+    line-height: 1.3;
+  }
+  .movie-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .b-genre    { background: var(--purple-bg); color: var(--purple); }
+  .b-friend   { background: var(--teal-bg);   color: var(--teal);   }
+  .b-when     { background: var(--gold-bg);    color: var(--candy-red); }
+  .b-high     { background: var(--red-bg);     color: var(--red);    }
+  .b-medium   { background: var(--amber-bg);   color: var(--amber);  }
+  .b-low      { background: var(--green-bg);   color: var(--green);  }
+
+  .movie-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .movie-actions { display: flex; gap: 6px; align-items: flex-start; }
+  .action-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    width: 36px; height: 36px;
+    min-width: 44px; min-height: 44px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    transition: all .12s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .action-btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface); }
+  .action-btn.done { background: var(--green-bg); border-color: rgba(29,158,117,0.3); color: var(--green); }
+  .action-btn.del:hover { background: var(--red-bg); border-color: rgba(226,75,74,0.3); color: var(--red); }
+
+  /* ─Emptystate ── */
+  .empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--muted);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 1rem; }
+  .empty h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; font-weight: 500; }
+  .empty p { font-size: 13px; }
+
+  /* ──watched section── */
+  .watched-section { margin-top: 2rem; }
+  .section-heading {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    font-weight: 500;
+    margin-bottom: .8rem;
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  /* watcheditesm */
+  .watched-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-radius: 9px;
+    margin-bottom: 7px;
+    opacity: .6;
+    gap: 10px;
+  }
+  .watched-title {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
+    font-style: italic;
+  }
+  .watched-right { display: flex; align-items: center; gap: 8px; }
+  .unwatch-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .12s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 36px;
+  }
+  .unwatch-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+  /* ─modal skeleton── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 999;
+    padding: 1rem;
+    padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 1.8rem;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translateY(12px);
+    transition: transform .2s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.4rem;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--text);
+  }
+  .close-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; width: 44px; height: 44px;
+    cursor: pointer; font-size: 16px; color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .12s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .close-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  .form-group { margin-bottom: 1.1rem; }
+  .form-label {
+    font-size: 11px; font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase; letter-spacing: .5px;
+    margin-bottom: 6px; display: block;
+  }
+  .form-input {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 16px; /* 16px prevents iOS auto-zoom on focus */
+    color: var(--text);
+    background: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color .12s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-input:focus { outline: none; border-color: var(--candy-red); }
+  .form-input option { background: var(--card); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .prio-group { display: flex; gap: 8px; }
+  .prio-btn {
+    flex: 1; padding: 9px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--muted);
+    transition: all .12s;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 44px;
+  }
+  .prio-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .prio-btn.sel-high   { background: var(--red-bg);   border-color: rgba(226,75,74,0.4);   color: var(--red);   font-weight: 500; }
+  .prio-btn.sel-medium { background: var(--amber-bg); border-color: rgba(239,159,39,0.4); color: var(--amber); font-weight: 500; }
+  .prio-btn.sel-low    { background: var(--green-bg); border-color: rgba(29,158,117,0.4); color: var(--green); font-weight: 500; }
+
+  .submit-btn {
+    width: 100%; padding: 14px;
+    background: var(--candy-red); color: #1a1000;
+    border: none; border-radius: 10px;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    margin-top: .6rem;
+    transition: opacity .15s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .submit-btn:hover { opacity: .88; }
+
+  /* ──toast─ */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+    bottom: calc(2rem + env(safe-area-inset-bottom));
+    background: var(--card); border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 10px 20px;
+    font-size: 14px; color: var(--text);
+    z-index: 1999; transition: transform .25s;
+    white-space: nowrap; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── Rresponsive── */
+  @media (max-width: 600px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .topBar-title { font-size: 22px; }
+    .topBar-add-btn span { display: none; }
+    .movie-card {
+      grid-template-columns: 6px 1fr auto;
+      gap: 10px;
+      padding: 14px 12px;
+    }
+    .movie-title { font-size: 15px; }
+    .movie-actions { gap: 4px; }
+    .modal { border-radius: 16px; padding: 1.4rem; }
+    .prio-group { flex-direction: column; }
+    .prio-btn { min-height: 40px; }
+  }
+  .buddy-bubble {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    border-bottom-left-radius: 3px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s, transform .25s;
+    pointer-events: none;
+    text-align: center;
+  }
+  .buddy-bubble.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .buddy-svg {
+    transition: transform .2s;
+  }
+  .side-buddy:hover .buddy-svg {
+    transform: translateY(-4px);
+  }
+  /* idle bob animation */
+  @keyframes bob {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-5px); }
+  }
+  .buddy-svg { animation: bob 2.5s ease-in-out infinite; }
+  .side-buddy:hover .buddy-svg { animation: none; transform: translateY(-4px); }
+
+  /* arm wave */
+  @keyframes wave {
+    0%,100% { transform: rotate(0deg);   transform-origin: bottom center; }
+    25%     { transform: rotate(30deg);  transform-origin: bottom center; }
+    75%     { transform: rotate(-10deg); transform-origin: bottom center; }
+  }
+  .buddy-arm-right { transform-origin: 50% 20%; }
+  .side-buddy:hover .buddy-arm-right {
+    animation: wave .6s ease-in-out 2;
+  }
+
+  /* excited jump */
+  @keyframes jump {
+    0%,100% { transform: translateY(0); }
+    40%     { transform: translateY(-12px); }
+    60%     { transform: translateY(-8px); }
+  }
+  .side-buddy.excited .buddy-svg {
+    animation: jump .5s ease-in-out;
+  }
+
+
+  /* ─skeleton doll── */
+  .side-buddy {
+    position: fixed;
+    left: 14px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    z-index: 100;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .buddy-bubble {
+    background: #1f1f2e;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    border-bottom-left-radius: 3px;
+    padding: 7px 11px;
+    font-size: 11px;
+    color: #e8e4ff;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+    transition: opacity .22s, transform .22s;
+    pointer-events: none;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    max-width: 140px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .buddy-bubble.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  /* idle float animation */
+  @keyframes skeleFloat {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50%       { transform: translateY(-7px) rotate(1deg); }
+  }
+  @-webkit-keyframes skeleFloat {
+    0%, 100% { -webkit-transform: translateY(0px) rotate(-1deg); }
+    50%       { -webkit-transform: translateY(-7px) rotate(1deg); }
+  }
+  @keyframes skeleJump {
+    0%   { transform: translateY(0) rotate(0); }
+    20%  { transform: translateY(-18px) rotate(-5deg); }
+    40%  { transform: translateY(-22px) rotate(5deg); }
+    65%  { transform: translateY(-10px) rotate(-3deg); }
+    85%  { transform: translateY(-4px) rotate(2deg); }
+    100% { transform: translateY(0) rotate(0); }
+  }
+  @-webkit-keyframes skeleJump {
+    0%   { -webkit-transform: translateY(0) rotate(0); }
+    20%  { -webkit-transform: translateY(-18px) rotate(-5deg); }
+    40%  { -webkit-transform: translateY(-22px) rotate(5deg); }
+    65%  { -webkit-transform: translateY(-10px) rotate(-3deg); }
+    85%  { -webkit-transform: translateY(-4px) rotate(2deg); }
+    100% { -webkit-transform: translateY(0) rotate(0); }
+  }
+  @keyframes skeleOuch {
+    0%   { transform: translateX(0) rotate(0); }
+    15%  { transform: translateX(-8px) rotate(-8deg); }
+    35%  { transform: translateX(10px) rotate(8deg); }
+    55%  { transform: translateX(-7px) rotate(-5deg); }
+    75%  { transform: translateX(5px) rotate(4deg); }
+    100% { transform: translateX(0) rotate(0); }
+  }
+  @-webkit-keyframes skeleOuch {
+    0%   { -webkit-transform: translateX(0) rotate(0); }
+    15%  { -webkit-transform: translateX(-8px) rotate(-8deg); }
+    35%  { -webkit-transform: translateX(10px) rotate(8deg); }
+    55%  { -webkit-transform: translateX(-7px) rotate(-5deg); }
+    75%  { -webkit-transform: translateX(5px) rotate(4deg); }
+    100% { -webkit-transform: translateX(0) rotate(0); }
+  }
+  @keyframes skeleDance {
+    0%,100% { transform: rotate(-6deg) translateY(0); }
+    25%     { transform: rotate(6deg) translateY(-4px); }
+    50%     { transform: rotate(-4deg) translateY(0); }
+    75%     { transform: rotate(4deg) translateY(-3px); }
+  }
+  @-webkit-keyframes skeleDance {
+    0%,100% { -webkit-transform: rotate(-6deg) translateY(0); }
+    25%     { -webkit-transform: rotate(6deg) translateY(-4px); }
+    50%     { -webkit-transform: rotate(-4deg) translateY(0); }
+    75%     { -webkit-transform: rotate(4deg) translateY(-3px); }
+  }
+  .buddy-svg {
+    animation: skeleFloat 3s ease-in-out infinite;
+    -webkit-animation: skeleFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(160,130,255,0.3));
+    -webkit-filter: drop-shadow(0 4px 12px rgba(160,130,255,0.3));
+    transition: filter .3s;
+    will-change: transform;
+    -webkit-transform: translateZ(0); /* force GPU layer on iOS */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .side-buddy:hover .buddy-svg {
+    animation: skeleDance .7s ease-in-out infinite;
+    -webkit-animation: skeleDance .7s ease-in-out infinite;
+    filter: drop-shadow(0 6px 18px rgba(200,160,255,0.5));
+  }
+  .side-buddy.excited .buddy-svg {
+    animation: skeleJump .7s ease-in-out forwards !important;
+    -webkit-animation: skeleJump .7s ease-in-out forwards !important;
+  }
+  .side-buddy.ouch .buddy-svg {
+    animation: skeleOuch .55s ease-in-out forwards !important;
+    -webkit-animation: skeleOuch .55s ease-in-out forwards !important;
+    filter: drop-shadow(0 0 12px rgba(255,80,80,0.8)) !important;
+    -webkit-filter: drop-shadow(0 0 12px rgba(255,80,80,0.8)) !important;
+  }
+  /* glow ring under buddy on hover -----have to check in mobileversion working or not */
+  .buddy-glow {
+    width: 40px; height: 8px;
+    background: radial-gradient(ellipse, rgba(180,140,255,0.4) 0%, transparent 80%);
+    border-radius: 50%;
+    margin-top: -4px;
+    transition: opacity .3s;
+    opacity: 0.5;
+  }
+  .side-buddy:hover .buddy-glow { opacity: 1; }
+  /* hide on small screens if too cramped */
+  @media (max-width: 480px) {
+    .side-buddy { left: 6px; bottom: 20px; }
+  }
+
+  /*  POPUP Stypes */
+.celebration {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.celebration.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.celebration-box {
+  text-align: center;
+  color: white;
+  animation: pop 0.4s ease;
+}
+
+.celebration-box h1 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.celebration-box h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.celebration-box p {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.celebration-box img {
+  width: 200px;
+  border-radius: 12px;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Greeting barr */
+.topBar-greeting {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 2px;
+  font-style: italic;
+  display: block;
+  min-height: 1em;
+}
+
+/* buddy movement tracker */
+.side-buddy {
+  position: fixed;
+  left: 14px;
+  bottom: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 9999;
+  cursor: grab;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.side-buddy:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+<!-- skeleton doll -->
+<div class="side-buddy" id="sideBuddy">
+  <div class="buddy-bubble" id="buddyBubble">Hii! 👋</div>
+  <svg class="buddy-svg" id="buddySvg" width="58" height="100" viewBox="0 0 58 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- SKULL -->
+    <ellipse cx="29" cy="20" rx="16" ry="17" fill="#e8e4ff" stroke="#b8b0e8" stroke-width="1.2"/>
+    <!-- Skull brow-->
+    <ellipse cx="29" cy="14" rx="13" ry="6" fill="#d8d4f8"/>
+    <!-- Eye sockets (dark hollow) -->
+    <ellipse id="eyeL" cx="22" cy="20" rx="5.5" ry="6" fill="#1a1828"/>
+    <ellipse id="eyeR" cx="36" cy="20" rx="5.5" ry="6" fill="#1a1828"/>
+    <!-- Glowing pupils that track pointer (mouse)-->
+    <circle id="pupilL" cx="22" cy="20" r="2.8" fill="#a78bfa"/>
+    <circle id="pupilR" cx="36" cy="20" r="2.8" fill="#a78bfa"/>
+    <!-- Pupil shine -->
+    <circle id="shineL" cx="23.2" cy="18.8" r="1" fill="white" opacity="0.7"/>
+    <circle id="shineR" cx="37.2" cy="18.8" r="1" fill="white" opacity="0.7"/>
+    <!-- Nose cavity -->
+    <path d="M27 28 L29 31 L31 28 Q29 27 27 28Z" fill="#1a1828"/>
+    <!-- Teeth row -->
+    <rect x="18" y="32" width="22" height="6" rx="2" fill="#1a1828"/>
+    <rect x="19" y="32" width="4" height="5.5" rx="1" fill="#f0ecff"/>
+    <rect x="24.5" y="32" width="4" height="5.5" rx="1" fill="#f0ecff"/>
+    <rect x="30" y="32" width="4" height="5.5" rx="1" fill="#f0ecff"/>
+    <rect x="35" y="32" width="3.5" height="5.5" rx="1" fill="#f0ecff"/>
+    <!-- NECK bone -->
+    <rect x="25" y="37" width="8" height="7" rx="3" fill="#d8d4f8" stroke="#b8b0e8" stroke-width="0.8"/>
+    <!-- RIBCAGE -->
+    <rect x="15" y="44" width="28" height="22" rx="5" fill="#d8d4f8" stroke="#b8b0e8" stroke-width="1"/>
+    <!-- Rib lines -->
+    <path d="M20 49 Q29 52 38 49" stroke="#b0a8e0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M19 54 Q29 57 39 54" stroke="#b0a8e0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M20 59 Q29 62 38 59" stroke="#b0a8e0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <!-- middle bone -->
+    <rect x="27" y="44" width="4" height="22" rx="2" fill="#c8c0f0"/>
+    <!-- LEFT ARM -->
+    <g id="armL" style="transform-origin: 15px 46px;">
+      <rect x="6" y="44" width="9" height="16" rx="4" fill="#d8d4f8" stroke="#b8b0e8" stroke-width="0.8"/>
+      <ellipse cx="10.5" cy="44" rx="4.5" ry="3.5" fill="#c8c0f0" stroke="#b8b0e8" stroke-width="0.8"/>
+      <!-- Hand bones -->
+      <ellipse cx="10.5" cy="62" rx="4" ry="3.5" fill="#e0dcff" stroke="#b8b0e8" stroke-width="0.8"/>
+      <rect x="8" y="63" width="1.5" height="5" rx="1" fill="#d8d4f8"/>
+      <rect x="10" y="63" width="1.5" height="6" rx="1" fill="#d8d4f8"/>
+      <rect x="12" y="63" width="1.5" height="5" rx="1" fill="#d8d4f8"/>
+    </g>
+    <!-- RIGHT ARM (waves on hover) -->
+    <g id="armR" class="buddy-arm-right" style="transform-origin: 43px 46px;">
+      <rect x="43" y="44" width="9" height="16" rx="4" fill="#d8d4f8" stroke="#b8b0e8" stroke-width="0.8"/>
+      <ellipse cx="47.5" cy="44" rx="4.5" ry="3.5" fill="#c8c0f0" stroke="#b8b0e8" stroke-width="0.8"/>
+      <!-- Hand bones -->
+      <ellipse cx="47.5" cy="62" rx="4" ry="3.5" fill="#e0dcff" stroke="#b8b0e8" stroke-width="0.8"/>
+      <rect x="45" y="63" width="1.5" height="5" rx="1" fill="#d8d4f8"/>
+      <rect x="47" y="63" width="1.5" height="6" rx="1" fill="#d8d4f8"/>
+      <rect x="49" y="63" width="1.5" height="5" rx="1" fill="#d8d4f8"/>
+    </g>
+    <!-- PELVIS -->
+    <ellipse cx="29" cy="68" rx="12" ry="6" fill="#c8c0f0" stroke="#b8b0e8" stroke-width="1"/>
+    <!-- LEFT LEG -->
+    <rect x="18" y="72" width="9" height="16" rx="4" fill="#d8d4f8" stroke="#b8b0e8" stroke-width="0.8"/>
+    <ellipse cx="22.5" cy="89" rx="4.5" ry="3" fill="#c8c0f0" stroke="#b8b0e8" stroke-width="0.8"/>
+    <!-- LEFT FOOT -->
+    <ellipse cx="21" cy="93" rx="5.5" ry="3" fill="#b8b0e8"/>
+    <!-- RIGHT LEG -->
+    <rect x="31" y="72" width="9" height="16" rx="4" fill="#d8d4f8" stroke="#b8b0e8" stroke-width="0.8"/>
+    <ellipse cx="35.5" cy="89" rx="4.5" ry="3" fill="#c8c0f0" stroke="#b8b0e8" stroke-width="0.8"/>
+    <!-- RIGHT FOOT -->
+    <ellipse cx="37" cy="93" rx="5.5" ry="3" fill="#b8b0e8"/>
+    <!-- little sparkles (accent) -->
+    <circle cx="6" cy="10" r="1.2" fill="#c4b5fd" opacity="0.6"/>
+    <circle cx="52" cy="8" r="1" fill="#c4b5fd" opacity="0.5"/>
+    <circle cx="54" cy="32" r="0.8" fill="#a78bfa" opacity="0.5"/>
+  </svg>
+  <div class="buddy-glow"></div>
+</div>
+<!-- main top area above main area -->
+<div class="topBar">
+  <div class="topBar-inner">
+    <div class="topBar-brand">
+      <div class="topBar-icon">🎬</div>
+      <div>
+        <div class="topBar-title">My Watchlist 😏🙂‍↔️</div>
+        <div id="greetingText" class="topBar-greeting"></div>
+        <div class="topBar-sub">Keep a list 📋 · avoid it daily 🙂‍↕️ · feel productive ✨</div>
+      </div>
+    </div>
+    <button class="topBar-add-btn" id="addMovieBtn" type="button">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>add movie</span>
+    </button>
+  </div>
+</div>
+<!-- Main area -->
+<div class="container">
+  <div class="stats" id="stats"></div>
+
+  <div class="controls">
+    <div class="filter-tabs">
+      <button class="tab active" onclick="setFilter('all',this)">all</button>
+      <button class="tab" onclick="setFilter('mine',this)">my picks(animutyalu👩‍🎓)</button>
+      <button class="tab" onclick="setFilter('friend',this)">from friends🥸</button>
+      <button class="tab" onclick="setFilter('high',this)">🚨 urgent</button>
+    </div>
+    <select class="sort-sel" onchange="setSort(this.value)">
+      <option value="added">recently added</option>
+      <option value="priority">by priority</option>
+      <option value="title">a → z</option>
+      <option value="when">watch window</option>
+    </select>
+  </div>
+
+  <div class="movies-list" id="moviesList"></div>
+  <div id="watchedSection"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">add a movie</div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">movie title *</label>
+      <input class="form-input" id="f-title" placeholder="e.g. Interstellar🙂‍↕️🙂‍↕️" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">genre</label>
+        <select class="form-input" id="f-genre">
+          <option value="">select genre</option>
+          <option>Action</option><option>Comedy</option><option>Drama</option>
+          <option>Horror</option><option>Sci-Fi</option><option>Thriller</option>
+          <option>Romance</option><option>Animation</option><option>Documentary</option>
+          <option>Fantasy</option><option>Crime</option><option>Mystery</option>
+          <option>Adventure</option><option>Biography</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">source</label>
+        <select class="form-input" id="f-source" onchange="toggleFriend()">
+          <option value="mine">my pick(SAFE 😁)</option>
+          <option value="friend">friend's suggestion(BLAME THEM LATER 😈)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" id="friendNameGroup" style="display:none">
+      <label class="form-label">friend's name(The one who insisted 🥳)</label>
+      <input class="form-input" id="f-friend" placeholder="Movie vishayam lo nammakam pettochha… leda?" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">priority</label>
+      <div class="prio-group">
+        <button class="prio-btn" id="p-high"   onclick="setPriority('high')">🔴 high (You won't watch)</button>
+        <button class="prio-btn" id="p-medium" onclick="setPriority('medium')">🟡 medium (definitely not)</button>
+        <button class="prio-btn" id="p-low"    onclick="setPriority('low')">🟢 low (Why is this even here)</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">when to watch</label>
+      <select class="form-input" id="f-when">
+        <option value="">no preference (obviously)</option>
+        <option>this weekend</option>
+        <option>this week</option>
+        <option>this month</option>
+        <option>with family</option>
+        <option>whenever (NOT HAPPENING 😂)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">notes (optional)</label>
+      <input class="form-input" id="f-note" placeholder="elanoo em pettav urike undi ankoo....😌" />
+    </div>
+    <button class="submit-btn" onclick="saveMovie()" id="submitBtn">add to watchlist</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<!--  Celebration Popup -->
+<div class="celebration" id="celebration">
+  <div class="celebration-box">
+    <h1>WOOOAHHHHH 😤🔥Superrrrrrrrrr</h1>
+    <p>Lets gooooo 🔥🎉🔥<br>Movie complete chesav mottaniki😎</p>
+    <img id="celebrationImg" src="" />
+  </div>
+</div>
+
+<!--  Delete Meme Popup -->
+<div class="celebration" id="memeBox">
+  <div class="celebration-box">
+    <h2>Ayyayooo delete chesesasvaaa 😭</h2>
+    <img src="" />                                         <!--  Need to add image later -->     
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'mywatchlist_v1';
+
+  let movies = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  let nextId  = movies.length > 0 ? Math.max(...movies.map(m => m.id)) + 1 : 1;
+  let filter  = 'all';
+  let sort    = 'added';
+  let editId  = null;
+  let selPrio = 'medium';
+
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(movies)); }
+
+  // ── PRIORITY ──
+  function setPriority(p) {
+    selPrio = p;
+    ['high','medium','low'].forEach(x => {
+      const b = document.getElementById('p-'+x);
+      b.className = 'prio-btn' + (p === x ? ' sel-'+x : '');
+    });
+  }
+
+  function toggleFriend() {
+    const src = document.getElementById('f-source').value;
+    document.getElementById('friendNameGroup').style.display = src === 'friend' ? 'block' : 'none';
+  }
+
+  // ── MODAL ──
+  function openModal(id) {
+    editId = id || null;
+    document.getElementById('modalTitle').textContent = id ? 'edit movie' : 'add a movie';
+    document.getElementById('submitBtn').textContent   = id ? 'save changes' : 'add to watchlist';
+    if (id) {
+      const m = movies.find(x => x.id === id);
+      document.getElementById('f-title').value  = m.title;
+      document.getElementById('f-genre').value  = m.genre || '';
+      document.getElementById('f-source').value = m.source;
+      document.getElementById('f-friend').value = m.friend || '';
+      document.getElementById('f-when').value   = m.when || '';
+      document.getElementById('f-note').value   = m.note || '';
+      document.getElementById('friendNameGroup').style.display = m.source === 'friend' ? 'block' : 'none';
+      setPriority(m.priority);
+    } else {
+      document.getElementById('f-title').value  = '';
+      document.getElementById('f-genre').value  = '';
+      document.getElementById('f-source').value = 'mine';
+      document.getElementById('f-friend').value = '';
+      document.getElementById('f-when').value   = '';
+      document.getElementById('f-note').value   = '';
+      document.getElementById('friendNameGroup').style.display = 'none';
+      setPriority('medium');
+    }
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden'; // iOS scroll lock
+    setTimeout(() => {
+      const input = document.getElementById('f-title');
+      input.focus();
+      setTimeout(() => input.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+    }, 150);
+  }
+
+  function closeModal() { 
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = ''; // iOS scroll unlock
+    // iOS: release any active focus to dismiss keyboard
+    document.activeElement && document.activeElement.blur();
+  }
+  function overlayClick(e) { 
+    if (e.target === document.getElementById('modalOverlay')) closeModal(); 
+  }
+  // iOS: also handle touchend on overlay
+  document.getElementById('modalOverlay').addEventListener('touchend', function(e) {
+    if (e.target === this) { e.preventDefault(); closeModal(); }
+  }, { passive: false });
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── SAVE ──
+  function saveMovie() {
+    const title = document.getElementById('f-title').value.trim();
+    if (!title) {
+      document.getElementById('f-title').style.borderColor = 'var(--red)';
+      document.getElementById('f-title').focus();
+      return;
+    }
+    document.getElementById('f-title').style.borderColor = '';
+
+    const obj = {
+      id:      editId || nextId++,
+      title,
+      genre:   document.getElementById('f-genre').value  || 'Other',
+      source:  document.getElementById('f-source').value,
+      friend:  document.getElementById('f-friend').value.trim(),
+      priority: selPrio,
+      when:    document.getElementById('f-when').value,
+      note:    document.getElementById('f-note').value.trim(),
+      watched: editId ? movies.find(x => x.id === editId).watched : false,
+      added:   editId ? movies.find(x => x.id === editId).added   : Date.now()
+    };
+
+    if (editId) movies = movies.map(x => x.id === editId ? obj : x);
+    else        movies.unshift(obj);
+
+    save();
+    closeModal();
+    render();
+    showToast(editId ? 'movie updated!' : '🎬 added to your watchlist!');
+  }
+
+  // ── DELETE / WATCH ──
+  function deleteMovie(id) {
+     if (!confirm('Bold move Madamm!! No going back once you click...😏')) return;
+
+  movies = movies.filter(x => x.id !== id);
+  save(); render();
+
+  showToast('Ayyooo deleted 😭');
+  showMeme();   //  NEW
+}
+
+  function toggleWatched(id) {
+    movies = movies.map(x => x.id === id ? { ...x, watched: !x.watched } : x);
+  save(); render();
+  const m = movies.find(x => x.id === id);
+
+  if (m.watched) {
+    showCelebration();   //  NEW
+    showToast('🔥 Completed like a boss!');
+  } else {
+    showToast('moved back to watchlist');
+  }
+}
+
+  // ── FILTER / SORT ──
+  function setFilter(f, el) {
+    filter = f;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    render();
+  }
+  function setSort(s) { sort = s; render(); }
+
+  const prioVal = { high: 3, medium: 2, low: 1 };
+  const whenOrd = { 'this weekend':0,'this week':1,'movie night':2,'solo watch':3,'this month':4,'with family':5,'whenever':6,'':7 };
+
+  function getList() {
+    let list = movies.filter(m => !m.watched);
+    if      (filter === 'mine')   list = list.filter(m => m.source === 'mine');
+    else if (filter === 'friend') list = list.filter(m => m.source === 'friend');
+    else if (filter === 'high')   list = list.filter(m => m.priority === 'high');
+
+    if      (sort === 'priority') list.sort((a,b) => prioVal[b.priority] - prioVal[a.priority]);
+    else if (sort === 'title')    list.sort((a,b) => a.title.localeCompare(b.title));
+    else if (sort === 'when')     list.sort((a,b) => (whenOrd[a.when]??7) - (whenOrd[b.when]??7));
+    else                          list.sort((a,b) => b.added - a.added);
+    return list;
+  }
+
+  // ── render ──
+  function render() {
+    const all      = movies.filter(m => !m.watched);
+    const watched  = movies.filter(m =>  m.watched);
+    const list     = getList();
+
+    // stats
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><div class="stat-num">${all.length}</div><div class="stat-label">to watch</div></div>
+      <div class="stat"><div class="stat-num">${all.filter(m=>m.priority==='high').length}</div><div class="stat-label">high priority 📢❗🚨</div></div>
+      <div class="stat"><div class="stat-num">${all.filter(m=>m.source==='friend').length}</div><div class="stat-label">from friends 🥸🔥</div></div>
+      <div class="stat"><div class="stat-num">${watched.length}</div><div class="stat-label">watched </div></div>
+    `;
+
+    // cards
+    const el = document.getElementById('moviesList');
+    if (list.length === 0) {
+      el.innerHTML = `<div class="empty">
+        <div class="empty-icon">🎥</div>
+        <h3>nothing here yet!!!</h3>
+        <p>bold of you to expect results without adding anything! 😮‍💨🙂‍↔️</p>
+      </div>`;
+    } else {
+      el.innerHTML = list.map(m => {
+        const whenBadge   = m.when   ? `<span class="badge b-when">📅 ${m.when}</span>` : '';
+        const friendBadge = m.source === 'friend' && m.friend ? `<span class="badge b-friend">👤 ${m.friend}</span>` : '';
+        const genreBadge  = `<span class="badge b-genre">${m.genre}</span>`;
+        const prioBadge   = `<span class="badge b-${m.priority}">${m.priority}</span>`;
+        const noteHTML    = m.note ? `<div class="movie-note">"${m.note}"</div>` : '';
+        return `<div class="movie-card">
+          <div class="priority-bar pb-${m.priority}"></div>
+          <div>
+            <div class="movie-title">${esc(m.title)}</div>
+            <div class="movie-meta">${genreBadge}${prioBadge}${whenBadge}${friendBadge}</div>
+            ${noteHTML}
+          </div>
+          <div class="movie-actions">
+            <button class="action-btn" onclick="openModal(${m.id})" title="edit">✏</button>
+            <button class="action-btn done" onclick="toggleWatched(${m.id})" title="mark watched">✓</button>
+            <button class="action-btn del"  onclick="deleteMovie(${m.id})"   title="remove">✕</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // watched
+    const ws = document.getElementById('watchedSection');
+    if (watched.length > 0) {
+      ws.innerHTML = `<div class="watched-section">
+        <div class="section-heading">watched · ${watched.length}</div>
+        ${watched.map(m => `<div class="watched-item">
+          <span class="watched-title">${esc(m.title)}</span>
+          <div class="watched-right">
+            <span class="badge b-genre" style="opacity:.6">${m.genre}</span>
+            <button class="unwatch-btn" onclick="toggleWatched(${m.id})">↩ unwatch</button>
+          </div>
+        </div>`).join('')}
+      </div>`;
+    } else ws.innerHTML = '';
+  }
+
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── toast ──
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // init
+  setPriority('medium');
+  render();
+  // ── seketon doll javascript ──
+  const buddyMessages = [
+    "Hii! 👋", "Pick one! 🍿",
+    "Great taste 💀", "Yooo!! 🤩",
+    "Let's gooo! 🔥", "I see you 👀",
+    "Choose wisely 😏", "Nice pick! 🎬",
+    "Bored? Watch one!", "Go ahead!! 💀✨",
+    "BOO! Did I scare u?", "Watch something!!",
+    "I'm always watching👁️", "Spooky picks only 💀"
+  ];
+  const ouchMessages = [
+    "OUCH!! 😵", "HEY!! 💀", "My bones!!",
+    "OW OW OW!!", "Stop it!! 👻", "That hurt!! 😤"
+  ];
+
+  let buddyTimer;
+  let lastTap = 0;
+  let eyeTrackingActive = true;
+
+  const buddy  = document.getElementById('sideBuddy');
+  const bubble = document.getElementById('buddyBubble');
+  const pupilL = document.getElementById('pupilL');
+  const pupilR = document.getElementById('pupilR');
+  const shineL = document.getElementById('shineL');
+  const shineR = document.getElementById('shineR');
+
+  // Eye socket center positions (in SVG coords)
+  const eyeLCenter = { x: 22, y: 20 };
+  const eyeRCenter = { x: 36, y: 20 };
+  const maxOffset  = 2.5; // max pupil travel radius
+
+  function showBubble(msg, duration = 2000) {
+    bubble.textContent = msg;
+    bubble.classList.add('show');
+    clearTimeout(buddyTimer);
+    buddyTimer = setTimeout(() => bubble.classList.remove('show'), duration);
+  }
+
+  // ── shared eye-move function (used by both mouse and touch) ──
+  function moveEyes(clientX, clientY) {
+    if (!eyeTrackingActive) return;
+    const svgEl = document.getElementById('buddySvg');
+    const rect  = svgEl.getBoundingClientRect();
+    const svgScaleX = rect.width  / 58;
+    const svgScaleY = rect.height / 100;
+    const eyeLPageX = rect.left + eyeLCenter.x * svgScaleX;
+    const eyeLPageY = rect.top  + eyeLCenter.y * svgScaleY;
+    const eyeRPageX = rect.left + eyeRCenter.x * svgScaleX;
+    const eyeRPageY = rect.top  + eyeRCenter.y * svgScaleY;
+
+    function getOffset(ex, ey) {
+      const dx = clientX - ex;
+      const dy = clientY - ey;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      const scale = Math.min(dist, 80) / 80;
+      return {
+        x: (dx / (dist || 1)) * maxOffset * scale,
+        y: (dy / (dist || 1)) * maxOffset * scale
+      };
+    }
+
+    const oL = getOffset(eyeLPageX, eyeLPageY);
+    const oR = getOffset(eyeRPageX, eyeRPageY);
+
+    pupilL.setAttribute('cx', eyeLCenter.x + oL.x);
+    pupilL.setAttribute('cy', eyeLCenter.y + oL.y);
+    shineL.setAttribute('cx', eyeLCenter.x + oL.x + 1.2);
+    shineL.setAttribute('cy', eyeLCenter.y + oL.y - 1.2);
+    pupilR.setAttribute('cx', eyeRCenter.x + oR.x);
+    pupilR.setAttribute('cy', eyeRCenter.y + oR.y);
+    shineR.setAttribute('cx', eyeRCenter.x + oR.x + 1.2);
+    shineR.setAttribute('cy', eyeRCenter.y + oR.y - 1.2);
+  }
+
+  // ── EYE TRACKING: mouse (desktop) ──
+  document.addEventListener('mousemove', (e) => moveEyes(e.clientX, e.clientY));
+
+  // ── DRAG + EYE TRACKING: single touchmove handler (iOS needs ONE listener) ──
+  let isDragging = false;
+  let dragOffsetX = 0, dragOffsetY = 0;
+  let touchMoved = false;
+
+  buddy.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    isDragging = true;
+    touchMoved = false;
+    const touch = e.touches[0];
+    const rect = buddy.getBoundingClientRect();
+    dragOffsetX = touch.clientX - rect.left;
+    dragOffsetY = touch.clientY - rect.top;
+  }, { passive: true });
+
+  // ONE touchmove on document — handles both drag AND eye movement
+  document.addEventListener('touchmove', (e) => {
+    const touch = e.touches[0];
+
+    if (isDragging) {
+      // check if finger moved enough to count as a drag (not just a tap)
+      touchMoved = true;
+      e.preventDefault(); // prevent page scroll while dragging buddy
+      const x = touch.clientX - dragOffsetX;
+      const y = touch.clientY - dragOffsetY;
+      const maxX = window.innerWidth  - buddy.offsetWidth;
+      const maxY = window.innerHeight - buddy.offsetHeight;
+      buddy.style.left   = Math.max(0, Math.min(x, maxX)) + 'px';
+      buddy.style.top    = Math.max(0, Math.min(y, maxY)) + 'px';
+      buddy.style.bottom = 'auto';
+    }
+
+    // eyes always follow finger
+    moveEyes(touch.clientX, touch.clientY);
+  }, { passive: false });
+
+  document.addEventListener('touchend', () => {
+    isDragging = false;
+  });
+
+  // ── HOVER: show message + excited jump ──
+  buddy.addEventListener('mouseenter', () => {
+    const msg = buddyMessages[Math.floor(Math.random() * buddyMessages.length)];
+    showBubble(msg, 2200);
+    buddy.classList.remove('excited', 'ouch');
+    void buddy.offsetWidth; // reflow
+    buddy.classList.add('excited');
+    setTimeout(() => buddy.classList.remove('excited'), 750);
+  });
+
+  buddy.addEventListener('mouseleave', () => {
+    buddyTimer = setTimeout(() => bubble.classList.remove('show'), 1000);
+  });
+
+  // ── CLICK: single click = jump ──
+  buddy.addEventListener('click', (e) => {
+    buddy.classList.remove('excited', 'ouch');
+    void buddy.offsetWidth;
+    buddy.classList.add('excited');
+    setTimeout(() => buddy.classList.remove('excited'), 750);
+    const msg = buddyMessages[Math.floor(Math.random() * buddyMessages.length)];
+    showBubble(msg, 1800);
+  });
+
+  // ── DOUBLE TAP / DOUBLE CLICK: OUCH ──
+  function triggerOuch() {
+    buddy.classList.remove('excited', 'ouch');
+    void buddy.offsetWidth;
+    buddy.classList.add('ouch');
+
+    // Make eyes go X (hurt)
+    eyeTrackingActive = false;
+    pupilL.setAttribute('cx', 19.5); pupilL.setAttribute('cy', 17.5);
+    pupilR.setAttribute('cx', 33.5); pupilR.setAttribute('cy', 17.5);
+    // Draw X eyes by hiding round pupils + showing X marks via glow color change
+    pupilL.setAttribute('fill', '#ff4444');
+    pupilR.setAttribute('fill', '#ff4444');
+    shineL.setAttribute('opacity', '0');
+    shineR.setAttribute('opacity', '0');
+
+    const msg = ouchMessages[Math.floor(Math.random() * ouchMessages.length)];
+    showBubble(msg, 2000);
+
+    setTimeout(() => {
+      buddy.classList.remove('ouch');
+      pupilL.setAttribute('fill', '#a78bfa');
+      pupilR.setAttribute('fill', '#a78bfa');
+      shineL.setAttribute('opacity', '0.7');
+      shineR.setAttribute('opacity', '0.7');
+      eyeTrackingActive = true;
+      // Reset pupils to center
+      pupilL.setAttribute('cx', eyeLCenter.x);
+      pupilL.setAttribute('cy', eyeLCenter.y);
+      pupilR.setAttribute('cx', eyeRCenter.x);
+      pupilR.setAttribute('cy', eyeRCenter.y);
+    }, 900);
+  }
+
+  buddy.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    triggerOuch();
+  });
+
+  // Double tap on mobile
+  buddy.addEventListener('touchend', (e) => {
+    // if the finger moved (drag), don't treat it as a tap
+    if (touchMoved) { touchMoved = false; return; }
+
+    const now = Date.now();
+    if (now - lastTap < 350) {
+      e.preventDefault();
+      triggerOuch();
+    } else {
+      // single tap: show message + jump
+      const msg = buddyMessages[Math.floor(Math.random() * buddyMessages.length)];
+      showBubble(msg, 1800);
+      buddy.classList.remove('excited', 'ouch');
+      void buddy.offsetWidth;
+      buddy.classList.add('excited');
+      setTimeout(() => buddy.classList.remove('excited'), 750);
+    }
+    lastTap = now;
+  });
+
+  // Random idle messages 
+  setInterval(() => {
+    if (!bubble.classList.contains('show') && Math.random() > 0.55) {
+      const idleMessages = ["👀", "...watching you 👁️", "Pick one!", "🍿", "Still here 💀"];
+      showBubble(idleMessages[Math.floor(Math.random() * idleMessages.length)], 1500);
+    }
+  }, 8000);
+
+   // memes images+links
+  const teluguMemes = [
+  "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",  // celebration gif
+  "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif",  // funny reaction
+  "https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif",  // hype
+  "https://media.giphy.com/media/xT9IgG50Fb7Mi0prBC/giphy.gif"   // proud moment
+ ];
+
+  function showCelebration() {
+  const el = document.getElementById('celebration');
+  const img = document.getElementById('celebrationImg');
+
+  const randomMeme = teluguMemes[Math.floor(Math.random() * teluguMemes.length)];
+  img.src = randomMeme;
+
+  el.classList.add('show');
+
+  setTimeout(() => {
+    el.classList.remove('show');
+  }, 4500);
+  }
+
+  function showMeme() {
+  const el = document.getElementById('memeBox');
+  el.classList.add('show');
+
+  setTimeout(() => {
+    el.classList.remove('show');
+  }, 4000);
+  }
+  // ── GREETING (iOS-safe) ──
+  function setGreeting() {
+    var hour = new Date().getHours();
+    var greeting = "";
+    if (hour < 12) {
+      greeting = "Good Morning Your Highnesss!! ☀️";
+    } else if (hour < 17) {
+      greeting = "Good Afternoon Madammm 🙂‍↕️🌤️";
+    } else {
+      greeting = "Good Evening Your Majestyy 😎";
+    }
+    var el = document.getElementById("greetingText");
+    if (el) {
+      el.textContent = greeting;
+      el.style.display = 'block';
+    }
+  }
+
+  // iOS Safari: ensure DOM is ready before running
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      setGreeting();
+      initAddButton();
+    });
+  } else {
+    setGreeting();
+    initAddButton();
+  }
+
+  // update every minute
+  setInterval(setGreeting, 60000);
+
+  // Fix: wire up Add Movie button via JS event listener (iOS Safari onclick on buttons in flex can fail)
+  function initAddButton() {
+    var btn = document.getElementById('addMovieBtn');
+    if (btn) {
+      btn.addEventListener('touchend', function(e) {
+        e.preventDefault();
+        openModal();
+      }, { passive: false });
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal();
+      });
+    }
+  }
+
+
+</script>
+</body>
+</html>
